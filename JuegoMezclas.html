@@ -1,0 +1,27 @@
+<!DOCTYPE html><html lang='es'><head><meta charset='utf-8'><meta name='viewport' content='width=device-width,initial-scale=1'>
+<title>Juego 2 - Mezclas</title><style>
+body{font-family:Arial;margin:0;background:linear-gradient(135deg,#325cff,#8a3ffc);display:flex;justify-content:center;align-items:center;min-height:100vh}
+#c{background:#ffffffdd;padding:22px;border-radius:16px;max-width:720px;width:92%}button{display:block;width:100%;margin:8px 0;padding:12px;border:none;border-radius:8px;background:#4f6cff;color:#fff;font-size:16px}button:hover{background:#3955d8}
+</style></head><body><div id='c'><div id='app'></div></div><script>
+const q=[
+["¿Qué es una mezcla?",["Combinación física de sustancias","Un solo elemento","Un compuesto puro","Un átomo"],0],
+["¿Qué tipo de mezcla tiene composición uniforme?",["Homogénea","Heterogénea","Suspensión","Coloide"],0],
+["¿En cuál se distinguen sus componentes?",["Homogénea","Heterogénea","Solución","Gas"],1],
+["¿Cómo se llaman las mezclas homogéneas?",["Disoluciones","Elementos","Compuestos","Aleaciones"],0],
+["¿Qué solución contiene poca cantidad de soluto?",["Diluida","Saturada","Concentrada","Sobresaturada"],0],
+["¿Cuál contiene la mayor cantidad posible de soluto?",["Concentrada","Saturada","Diluida","Líquida"],1],
+["¿Qué mezcla sedimenta con el tiempo?",["Suspensión","Gel","Emulsión","Sol"],0],
+["¿Qué coloide tiene líquido atrapado en una estructura sólida?",["Gel","Espuma","Sol","Aerosol"],0],
+["¿Qué coloide dispersa un líquido en otro líquido?",["Emulsión","Sol","Espuma","Suspensión"],0],
+["¿Qué tipo de aerosol es la niebla?",["Líquido","Sólido","Gel","Espuma"],0]
+];
+let i=0,s=0;
+function draw(){
+if(i>=q.length){app.innerHTML=`<h2>🏆 Juego terminado</h2><p>Puntaje: <b>${s}/10</b></p><button onclick='location.reload()'>Jugar otra vez</button>`;return;}
+let h=`<h2>🔬 Desafío de Mezclas</h2><p>Pregunta ${i+1}/10 | ⭐ ${s}</p><h3>${q[i][0]}</h3>`;
+q[i][1].forEach((o,n)=>h+=`<button onclick='ans(${n})'>${o}</button>`);
+app.innerHTML=h;
+}
+function ans(n){if(n===q[i][2])s++;i++;draw();}
+draw();
+</script></body></html>

@@ -1,0 +1,30 @@
+<!DOCTYPE html><html lang='es'><head><meta charset='utf-8'><meta name='viewport' content='width=device-width,initial-scale=1'>
+<title>Juego 1 Corregido</title><style>
+body{font-family:Arial;margin:0;background:linear-gradient(135deg,#315cff,#7c3aed);display:flex;justify-content:center;align-items:center;min-height:100vh}
+#c{background:#fff;padding:20px;border-radius:16px;max-width:720px;width:92%}
+.bar{height:10px;background:#ddd;border-radius:8px}.fill{height:100%;background:#5b7cff}
+button{display:block;width:100%;padding:11px;margin:8px 0;border:none;border-radius:8px;background:#4f6cff;color:#fff;font-size:16px}
+</style></head><body><div id='c'><div id='app'></div></div>
+<script>
+const q=[
+["¿Qué es una sustancia pura?",["Materia con composición fija","Mezcla","Suspensión","Coloide"],0],
+["¿Se separa por métodos físicos?",["Sí","No","A veces","Siempre"],1],
+["¿Qué está formado por un solo tipo de átomo?",["Compuesto","Elemento","Mezcla","Coloide"],1],
+["¿Cuál es un metaloide?",["Silicio","Hierro","Helio","Argón"],0],
+["¿Qué caracteriza a los gases nobles?",["Baja reactividad","Muy reactivos","Son líquidos","Son metales"],0],
+["¿Qué son los compuestos?",["Unión química de elementos","Un átomo","Una mezcla","Un gas"],0],
+["¿Qué compuesto contiene principalmente carbono?",["Orgánico","Inorgánico","Óxido","Peróxido"],0],
+["¿Qué se forma por un elemento y oxígeno?",["Óxido","Sal","Base","Hidruro"],0],
+["¿Qué resulta de un ácido y una base?",["Sal","Óxido","Peróxido","Metal"],0],
+["¿Cuál es un gas noble?",["Argón","Oxígeno","Carbono","Cloro"],0]];
+let i=0,s=0;
+function draw(){
+if(i>=q.length){let m=s==10?"🥇 Oro":s>=8?"🥈 Plata":s>=6?"🥉 Bronce":"📘 Sigue practicando";
+app.innerHTML=`<h2>${m}</h2><p>⭐ Puntaje: ${s}/10</p><button onclick="location.reload()">Jugar otra vez</button>`;return;}
+let h=`<h2>🧪 Sustancias Puras</h2><div class='bar'><div class='fill' style='width:${i/q.length*100}%'></div></div><p>Pregunta ${i+1}/10 | ⭐ ${s}</p><h3>${q[i][0]}</h3>`;
+q[i][1].forEach((o,n)=>h+=`<button onclick='ans(${n})'>${o}</button>`);
+app.innerHTML=h;
+}
+function ans(n){if(n===q[i][2])s++;i++;setTimeout(draw,150);}
+draw();
+</script></body></html>

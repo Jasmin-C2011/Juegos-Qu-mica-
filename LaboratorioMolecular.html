@@ -1,0 +1,40 @@
+<!DOCTYPE html><html lang='es'><head><meta charset='utf-8'><meta name='viewport' content='width=device-width,initial-scale=1'>
+<title>Laboratorio Molecular</title><style>
+body{margin:0;font-family:Arial;background:linear-gradient(135deg,#2b59ff,#7c3aed);display:flex;justify-content:center;align-items:center;min-height:100vh;color:#fff}
+#box{background:#ffffff18;padding:20px;border-radius:16px;max-width:760px;width:92%}
+button{display:block;width:100%;margin:8px 0;padding:11px;border:none;border-radius:8px}
+.opt{background:#fff;color:#333}.bar{height:10px;background:#fff4;border-radius:8px}.fill{height:100%;background:#77ffd2}
+</style></head><body><div id='box'><div id='app'></div></div>
+<script>
+const qs=[
+["¿La materia se clasifica en...?",["Sustancias puras y mezclas","Átomos y moléculas","Metales y líquidos","Elementos y gases"],0],
+["¿Qué tiene composición fija?",["Mezcla","Sustancia pura","Suspensión","Coloide"],1],
+["¿Qué está formado por un solo tipo de átomo?",["Elemento","Compuesto","Mezcla","Solución"],0],
+["¿Qué une dos o más elementos?",["Compuesto","Metal","Gas noble","Mezcla"],0],
+["¿Cuál es un metaloide?",["Silicio","Helio","Hierro","Cloro"],0],
+["Los gases nobles tienen...",["Alta reactividad","Baja reactividad","Color azul","Dos fases"],1],
+["¿Qué mezcla es uniforme?",["Homogénea","Heterogénea","Suspensión","Espuma"],0],
+["¿Cuál permite ver sus componentes?",["Homogénea","Heterogénea","Solución","Gas"],1],
+["¿Poca cantidad de soluto?",["Diluida","Saturada","Sobresaturada","Concentrada"],0],
+["¿Máximo de soluto disuelto?",["Saturada","Diluida","Gel","Sol"],0],
+["¿Sedimenta con el tiempo?",["Suspensión","Emulsión","Gel","Espuma"],0],
+["¿Partículas intermedias?",["Coloide","Elemento","Óxido","Sal"],0],
+["¿Sólido en líquido?",["Sol","Gel","Espuma","Aerosol"],0],
+["¿Líquido en líquido?",["Emulsión","Sol","Gas","Óxido"],0],
+["¿Gas en líquido o sólido?",["Espuma","Gel","Sal","Ácido"],0],
+["¿Partículas en un gas?",["Aerosol","Sol","Base","Suspensión"],0],
+["¿Resultado de ácido y base?",["Sal","Óxido","Peróxido","Metal"],0],
+["¿Compuestos con carbono?",["Orgánicos","Inorgánicos","Peróxidos","Sales"],0]
+];
+let i=0,s=0,l=3,t=20,int;
+function show(){
+if(i>=qs.length||l<=0){end();return;}
+clearInterval(int);t=20;
+app.innerHTML=`<h2>🧪 Laboratorio Molecular</h2><div>❤️ ${"❤️".repeat(l)} ⭐ ${s}</div><div class='bar'><div class='fill' style='width:${i/qs.length*100}%'></div></div><p>⏱️ <span id='tm'>20</span>s | Pregunta ${i+1}/${qs.length}</p><h3>${qs[i][0]}</h3><div id='o'></div>`;
+qs[i][1].forEach((x,n)=>{let b=document.createElement('button');b.className='opt';b.textContent=x;b.onclick=()=>ans(n);o.appendChild(b);});
+int=setInterval(()=>{t--;tm.textContent=t;if(t<=0){l--;i++;show();}},1000);
+}
+function ans(n){clearInterval(int);if(n===qs[i][2])s+=10;else l--;i++;show();}
+function end(){app.innerHTML=`<h2>${l>0?"🎉 Laboratorio reparado":"💥 Laboratorio en peligro"}</h2><p>Puntos: ${s}</p><p>Respuestas: ${i}/${qs.length}</p><button onclick='location.reload()'>Jugar de nuevo</button>`;}
+show();
+</script></body></html>
